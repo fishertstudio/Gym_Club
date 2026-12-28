@@ -1,0 +1,2223 @@
+# Do not change info.title
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Api",
+  "version": "0.1.0",
+  "description": "API specification"
+ },
+ "servers": [
+  {
+   "url": "/api"
+  }
+ ],
+ "paths": {
+  "/healthz": {
+   "get": {
+    "operationId": "healthCheck",
+    "tags": [
+     "health"
+    ],
+    "summary": "healthCheck",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthStatus"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/public/site": {
+   "get": {
+    "operationId": "getSiteInfo",
+    "tags": [
+     "public"
+    ],
+    "summary": "getSiteInfo",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SiteInfo"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/public/plans": {
+   "get": {
+    "operationId": "listPlans",
+    "tags": [
+     "public"
+    ],
+    "summary": "listPlans",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Plan"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/registration/qr": {
+   "post": {
+    "operationId": "createRegistrationQr",
+    "tags": [
+     "registration"
+    ],
+    "summary": "createRegistrationQr",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/QrRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QrToken"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/registration/qr/verify": {
+   "post": {
+    "operationId": "verifyRegistrationQr",
+    "tags": [
+     "registration"
+    ],
+    "summary": "verifyRegistrationQr",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/QrPayload"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QrVerification"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/registration": {
+   "post": {
+    "operationId": "registerMember",
+    "tags": [
+     "registration"
+    ],
+    "summary": "registerMember",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegistrationInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RegistrationResult"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/member/login": {
+   "post": {
+    "operationId": "loginMember",
+    "tags": [
+     "member"
+    ],
+    "summary": "loginMember",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MemberLogin"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MemberAccount"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/member/logout": {
+   "post": {
+    "operationId": "logoutMember",
+    "tags": [
+     "member"
+    ],
+    "summary": "logoutMember",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ok"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/member/me": {
+   "get": {
+    "operationId": "getMemberAccount",
+    "tags": [
+     "member"
+    ],
+    "summary": "getMemberAccount",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MemberAccount"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/auth/login": {
+   "post": {
+    "operationId": "loginAdmin",
+    "tags": [
+     "adminAuth"
+    ],
+    "summary": "loginAdmin",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdminLogin"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdminUser"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/auth/logout": {
+   "post": {
+    "operationId": "logoutAdmin",
+    "tags": [
+     "adminAuth"
+    ],
+    "summary": "logoutAdmin",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ok"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/auth/me": {
+   "get": {
+    "operationId": "getAdminMe",
+    "tags": [
+     "adminAuth"
+    ],
+    "summary": "getAdminMe",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdminUser"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/auth/password": {
+   "post": {
+    "operationId": "changeAdminPassword",
+    "tags": [
+     "adminAuth"
+    ],
+    "summary": "changeAdminPassword",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PasswordChange"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdminUser"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/auth/mfa/setup": {
+   "post": {
+    "operationId": "setupAdminMfa",
+    "tags": [
+     "adminAuth"
+    ],
+    "summary": "setupAdminMfa",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MfaSetup"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/auth/mfa/enable": {
+   "post": {
+    "operationId": "enableAdminMfa",
+    "tags": [
+     "adminAuth"
+    ],
+    "summary": "enableAdminMfa",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TotpCode"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdminUser"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/auth/mfa/disable": {
+   "post": {
+    "operationId": "disableAdminMfa",
+    "tags": [
+     "adminAuth"
+    ],
+    "summary": "disableAdminMfa",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TotpCode"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdminUser"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/dashboard": {
+   "get": {
+    "operationId": "getDashboard",
+    "tags": [
+     "admin"
+    ],
+    "summary": "getDashboard",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Dashboard"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/members": {
+   "get": {
+    "operationId": "listMembers",
+    "tags": [
+     "admin"
+    ],
+    "summary": "listMembers",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 100
+      }
+     },
+     {
+      "name": "planId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "branchId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "activo",
+        "pendiente_pago",
+        "suspendido"
+       ]
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "qr_scan",
+        "direct_web",
+        "admin_manual"
+       ]
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1
+      }
+     },
+     {
+      "name": "pageSize",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100,
+       "default": 20
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MemberPage"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "createMember",
+    "tags": [
+     "admin"
+    ],
+    "summary": "createMember",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MemberInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccessCode"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/members/export": {
+   "post": {
+    "operationId": "exportMembers",
+    "tags": [
+     "admin"
+    ],
+    "summary": "exportMembers",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExportFilter"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CsvExport"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/members/{id}": {
+   "get": {
+    "operationId": "getMember",
+    "tags": [
+     "admin"
+    ],
+    "summary": "getMember",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Member"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "operationId": "updateMember",
+    "tags": [
+     "admin"
+    ],
+    "summary": "updateMember",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MemberUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Member"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/members/{id}/access-code": {
+   "post": {
+    "operationId": "regenerateAccessCode",
+    "tags": [
+     "admin"
+    ],
+    "summary": "regenerateAccessCode",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccessCode"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/plans/{planId}": {
+   "patch": {
+    "operationId": "updatePlan",
+    "tags": [
+     "admin"
+    ],
+    "summary": "updatePlan",
+    "parameters": [
+     {
+      "name": "planId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/audit": {
+   "get": {
+    "operationId": "listAuditLog",
+    "tags": [
+     "admin"
+    ],
+    "summary": "listAuditLog",
+    "parameters": [
+     {
+      "name": "severity",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "info",
+        "warning",
+        "critical"
+       ]
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuditPage"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/users": {
+   "get": {
+    "operationId": "listAdminUsers",
+    "tags": [
+     "admin"
+    ],
+    "summary": "listAdminUsers",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/AdminUser"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "createAdminUser",
+    "tags": [
+     "admin"
+    ],
+    "summary": "createAdminUser",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdminUserInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdminUser"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/users/{id}": {
+   "patch": {
+    "operationId": "updateAdminUser",
+    "tags": [
+     "admin"
+    ],
+    "summary": "updateAdminUser",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdminUserUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdminUser"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/users/{id}/revoke-sessions": {
+   "post": {
+    "operationId": "revokeAdminSessions",
+    "tags": [
+     "admin"
+    ],
+    "summary": "revokeAdminSessions",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ok"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admin/integrations": {
+   "get": {
+    "operationId": "listIntegrations",
+    "tags": [
+     "admin"
+    ],
+    "summary": "listIntegrations",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/IntegrationStatus"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "HealthStatus": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ]
+   },
+   "Ok": {
+    "type": "object",
+    "properties": {
+     "ok": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "ok"
+    ]
+   },
+   "Brand": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "logoUrl": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "tagline": {
+      "type": "string"
+     },
+     "heroTitle": {
+      "type": "string"
+     },
+     "heroSubtitle": {
+      "type": "string"
+     },
+     "accentColor": {
+      "type": "string"
+     },
+     "backgroundColor": {
+      "type": "string"
+     },
+     "surfaceColor": {
+      "type": "string"
+     },
+     "defaultBranchId": {
+      "type": "string"
+     },
+     "contactEmail": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "logoUrl",
+     "tagline",
+     "heroTitle",
+     "heroSubtitle",
+     "accentColor",
+     "backgroundColor",
+     "surfaceColor",
+     "defaultBranchId",
+     "contactEmail"
+    ]
+   },
+   "Zone": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "description"
+    ]
+   },
+   "Branch": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "reference": {
+      "type": "string"
+     },
+     "weekdayHours": {
+      "type": "string"
+     },
+     "weekendHours": {
+      "type": "string"
+     },
+     "services": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "city",
+     "address",
+     "reference",
+     "weekdayHours",
+     "weekendHours",
+     "services"
+    ]
+   },
+   "Testimonial": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string"
+     },
+     "quote": {
+      "type": "string"
+     },
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "role",
+     "quote",
+     "result"
+    ]
+   },
+   "Metric": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value",
+     "label"
+    ]
+   },
+   "Faq": {
+    "type": "object",
+    "properties": {
+     "question": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "question",
+     "answer"
+    ]
+   },
+   "LegalSection": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "body"
+    ]
+   },
+   "SiteInfo": {
+    "type": "object",
+    "properties": {
+     "brand": {
+      "$ref": "#/components/schemas/Brand"
+     },
+     "branches": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Branch"
+      }
+     },
+     "zones": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Zone"
+      }
+     },
+     "testimonials": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Testimonial"
+      }
+     },
+     "metrics": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Metric"
+      }
+     },
+     "faqs": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Faq"
+      }
+     },
+     "privacyPolicy": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/LegalSection"
+      }
+     },
+     "terms": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/LegalSection"
+      }
+     },
+     "goals": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "demoContent": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "brand",
+     "branches",
+     "zones",
+     "testimonials",
+     "metrics",
+     "faqs",
+     "privacyPolicy",
+     "terms",
+     "goals",
+     "demoContent"
+    ]
+   },
+   "Plan": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "priceCop": {
+      "type": "integer"
+     },
+     "billingPeriod": {
+      "type": "string"
+     },
+     "badge": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "benefits": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "highlighted": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "description",
+     "priceCop",
+     "billingPeriod",
+     "badge",
+     "benefits",
+     "highlighted"
+    ]
+   },
+   "PlanUpdate": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60
+     },
+     "description": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 300
+     },
+     "priceCop": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000
+     },
+     "billingPeriod": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "badge": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 40
+     },
+     "benefits": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 120
+      },
+      "maxItems": 12
+     },
+     "highlighted": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "name",
+     "description",
+     "priceCop",
+     "billingPeriod",
+     "badge",
+     "benefits",
+     "highlighted"
+    ]
+   },
+   "QrRequest": {
+    "type": "object",
+    "properties": {
+     "planId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "branchId": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 40
+     }
+    },
+    "required": [
+     "planId"
+    ]
+   },
+   "QrPayload": {
+    "type": "object",
+    "properties": {
+     "planId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "branchId": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 40
+     },
+     "nonce": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 80
+     },
+     "exp": {
+      "type": "integer"
+     },
+     "sig": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "planId",
+     "branchId",
+     "nonce",
+     "exp",
+     "sig"
+    ]
+   },
+   "QrToken": {
+    "type": "object",
+    "properties": {
+     "planId": {
+      "type": "string"
+     },
+     "branchId": {
+      "type": "string"
+     },
+     "nonce": {
+      "type": "string"
+     },
+     "exp": {
+      "type": "integer"
+     },
+     "sig": {
+      "type": "string"
+     },
+     "ttlSeconds": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "planId",
+     "branchId",
+     "nonce",
+     "exp",
+     "sig",
+     "ttlSeconds"
+    ]
+   },
+   "QrVerification": {
+    "type": "object",
+    "properties": {
+     "valid": {
+      "type": "boolean"
+     },
+     "reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "planId": {
+      "type": "string"
+     },
+     "branchId": {
+      "type": "string"
+     },
+     "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "valid",
+     "reason",
+     "planId",
+     "branchId",
+     "expiresAt"
+    ]
+   },
+   "RegistrationInput": {
+    "type": "object",
+    "properties": {
+     "fullName": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 100
+     },
+     "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 160
+     },
+     "phone": {
+      "type": "string",
+      "minLength": 7,
+      "maxLength": 20
+     },
+     "documentId": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 30
+     },
+     "branchId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "planId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "goal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "acceptTerms": {
+      "type": "boolean"
+     },
+     "qr": {
+      "$ref": "#/components/schemas/QrPayload"
+     }
+    },
+    "required": [
+     "fullName",
+     "email",
+     "phone",
+     "branchId",
+     "planId",
+     "goal",
+     "acceptTerms"
+    ]
+   },
+   "MemberAccount": {
+    "type": "object",
+    "properties": {
+     "memberCode": {
+      "type": "string"
+     },
+     "fullName": {
+      "type": "string"
+     },
+     "emailMasked": {
+      "type": "string"
+     },
+     "phoneMasked": {
+      "type": "string"
+     },
+     "documentMasked": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "planId": {
+      "type": "string"
+     },
+     "planName": {
+      "type": "string"
+     },
+     "branchId": {
+      "type": "string"
+     },
+     "branchName": {
+      "type": "string"
+     },
+     "goal": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "activo",
+       "pendiente_pago",
+       "suspendido"
+      ]
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "memberCode",
+     "fullName",
+     "emailMasked",
+     "phoneMasked",
+     "documentMasked",
+     "planId",
+     "planName",
+     "branchId",
+     "branchName",
+     "goal",
+     "status",
+     "createdAt"
+    ]
+   },
+   "RegistrationResult": {
+    "type": "object",
+    "properties": {
+     "member": {
+      "$ref": "#/components/schemas/MemberAccount"
+     },
+     "accessCode": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "member",
+     "accessCode"
+    ]
+   },
+   "MemberLogin": {
+    "type": "object",
+    "properties": {
+     "memberCode": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 30
+     },
+     "accessCode": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 40
+     }
+    },
+    "required": [
+     "memberCode",
+     "accessCode"
+    ]
+   },
+   "AdminLogin": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 160
+     },
+     "password": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "totp": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 8
+     }
+    },
+    "required": [
+     "email",
+     "password"
+    ]
+   },
+   "AdminUser": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "email": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "super_admin",
+       "reception_admin",
+       "readonly_analyst"
+      ]
+     },
+     "active": {
+      "type": "boolean"
+     },
+     "mfaEnabled": {
+      "type": "boolean"
+     },
+     "mustChangePassword": {
+      "type": "boolean"
+     },
+     "lastLoginAt": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "id",
+     "email",
+     "name",
+     "role",
+     "active",
+     "mfaEnabled",
+     "mustChangePassword",
+     "lastLoginAt"
+    ]
+   },
+   "AdminUserInput": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 160
+     },
+     "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "super_admin",
+       "reception_admin",
+       "readonly_analyst"
+      ]
+     },
+     "password": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "email",
+     "name",
+     "role",
+     "password"
+    ]
+   },
+   "AdminUserUpdate": {
+    "type": "object",
+    "properties": {
+     "role": {
+      "type": "string",
+      "enum": [
+       "super_admin",
+       "reception_admin",
+       "readonly_analyst"
+      ]
+     },
+     "active": {
+      "type": "boolean"
+     }
+    },
+    "required": []
+   },
+   "PasswordChange": {
+    "type": "object",
+    "properties": {
+     "currentPassword": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+     },
+     "newPassword": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "currentPassword",
+     "newPassword"
+    ]
+   },
+   "TotpCode": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 8
+     }
+    },
+    "required": [
+     "code"
+    ]
+   },
+   "MfaSetup": {
+    "type": "object",
+    "properties": {
+     "secret": {
+      "type": "string"
+     },
+     "otpauthUrl": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "secret",
+     "otpauthUrl"
+    ]
+   },
+   "Member": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "memberCode": {
+      "type": "string"
+     },
+     "fullName": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "documentId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "planId": {
+      "type": "string"
+     },
+     "branchId": {
+      "type": "string"
+     },
+     "goal": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "activo",
+       "pendiente_pago",
+       "suspendido"
+      ]
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "qr_scan",
+       "direct_web",
+       "admin_manual"
+      ]
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "id",
+     "memberCode",
+     "fullName",
+     "email",
+     "phone",
+     "documentId",
+     "planId",
+     "branchId",
+     "goal",
+     "status",
+     "source",
+     "createdAt",
+     "updatedAt"
+    ]
+   },
+   "MemberPage": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Member"
+      }
+     },
+     "total": {
+      "type": "integer"
+     },
+     "page": {
+      "type": "integer"
+     },
+     "pageSize": {
+      "type": "integer"
+     },
+     "piiMasked": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "items",
+     "total",
+     "page",
+     "pageSize",
+     "piiMasked"
+    ]
+   },
+   "MemberInput": {
+    "type": "object",
+    "properties": {
+     "fullName": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 100
+     },
+     "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 160
+     },
+     "phone": {
+      "type": "string",
+      "minLength": 7,
+      "maxLength": 20
+     },
+     "documentId": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 30
+     },
+     "branchId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "planId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "goal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "activo",
+       "pendiente_pago",
+       "suspendido"
+      ]
+     }
+    },
+    "required": [
+     "fullName",
+     "email",
+     "phone",
+     "branchId",
+     "planId",
+     "goal",
+     "status"
+    ]
+   },
+   "MemberUpdate": {
+    "type": "object",
+    "properties": {
+     "fullName": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 100
+     },
+     "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 160
+     },
+     "phone": {
+      "type": "string",
+      "minLength": 7,
+      "maxLength": 20
+     },
+     "documentId": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 30
+     },
+     "branchId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "planId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "goal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "activo",
+       "pendiente_pago",
+       "suspendido"
+      ]
+     }
+    },
+    "required": []
+   },
+   "AccessCode": {
+    "type": "object",
+    "properties": {
+     "memberCode": {
+      "type": "string"
+     },
+     "accessCode": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "memberCode",
+     "accessCode"
+    ]
+   },
+   "ExportFilter": {
+    "type": "object",
+    "properties": {
+     "q": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 100
+     },
+     "planId": {
+      "type": "string"
+     },
+     "branchId": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "activo",
+       "pendiente_pago",
+       "suspendido"
+      ]
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "qr_scan",
+       "direct_web",
+       "admin_manual"
+      ]
+     }
+    },
+    "required": []
+   },
+   "CsvExport": {
+    "type": "object",
+    "properties": {
+     "filename": {
+      "type": "string"
+     },
+     "csv": {
+      "type": "string"
+     },
+     "rows": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "filename",
+     "csv",
+     "rows"
+    ]
+   },
+   "CountItem": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "key",
+     "label",
+     "count"
+    ]
+   },
+   "AuditEntry": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "action": {
+      "type": "string"
+     },
+     "actor": {
+      "type": "string"
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "info",
+       "warning",
+       "critical"
+      ]
+     },
+     "detail": {
+      "type": "string"
+     },
+     "ip": {
+      "type": "string"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "id",
+     "action",
+     "actor",
+     "severity",
+     "detail",
+     "ip",
+     "createdAt"
+    ]
+   },
+   "Dashboard": {
+    "type": "object",
+    "properties": {
+     "totalMembers": {
+      "type": "integer"
+     },
+     "newToday": {
+      "type": "integer"
+     },
+     "newThisWeek": {
+      "type": "integer"
+     },
+     "byStatus": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CountItem"
+      }
+     },
+     "byPlan": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CountItem"
+      }
+     },
+     "byBranch": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CountItem"
+      }
+     },
+     "bySource": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CountItem"
+      }
+     },
+     "securityAlerts": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AuditEntry"
+      }
+     },
+     "recentMembers": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Member"
+      }
+     }
+    },
+    "required": [
+     "totalMembers",
+     "newToday",
+     "newThisWeek",
+     "byStatus",
+     "byPlan",
+     "byBranch",
+     "bySource",
+     "securityAlerts",
+     "recentMembers"
+    ]
+   },
+   "AuditPage": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AuditEntry"
+      }
+     },
+     "total": {
+      "type": "integer"
+     },
+     "page": {
+      "type": "integer"
+     },
+     "pageSize": {
+      "type": "integer"
+     },
+     "chainValid": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "items",
+     "total",
+     "page",
+     "pageSize",
+     "chainValid"
+    ]
+   },
+   "IntegrationStatus": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "disabled",
+       "mock",
+       "live"
+      ]
+     },
+     "description": {
+      "type": "string"
+     },
+     "envVars": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "mode",
+     "description",
+     "envVars"
+    ]
+   }
+  }
+ }
+}
