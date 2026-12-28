@@ -1,6 +1,12 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "PORT=3000 BASE_PATH=/ pnpm --filter @workspace/gym-web run build",
   "outputDirectory": "artifacts/gym-web/dist/public",
+  "functions": {
+    "api/[...route].ts": {
+      "maxDuration": 30
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",

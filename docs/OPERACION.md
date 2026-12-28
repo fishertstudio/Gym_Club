@@ -34,3 +34,12 @@ Webhook de pagos: POST /api/integrations/payments/webhook con cabeceras x-timest
 
 ## Migraciones
 El esquema está en `lib/db/src/schema/` y las migraciones SQL en `lib/db/drizzle/`. En desarrollo: `pnpm --filter @workspace/db run push`. En producción, Publicar aplica los cambios de esquema.
+
+## Desplegar la web y el API juntos en Vercel
+- En Vercel, deja **Root Directory** en la raíz del repositorio. `vercel.json` compila la web, publica `artifacts/gym-web/dist/public` y `api/[...route].ts` atiende `/api/*` como una función Node.
+- El proyecto usa Argon2id de Node.js; conserva Node.js **24.x** (definido en el `package.json` raíz).
+- La base actual `DATABASE_URL` es una base de desarrollo administrada por Replit. **No la copies a Vercel ni uses la base de desarrollo para producción.** Crea una base PostgreSQL de producción accesible desde Vercel (por ejemplo, Neon mediante el Marketplace de Vercel) y agrega su URL de conexión como `DATABASE_URL` en las variables de producción de Vercel.
+- Ejecuta una sola vez el SQL de `lib/db/drizzle/0000_fearless_thunderbolt_ross.sql` en el editor SQL de esa base vacía. No ejecutes ese archivo de nuevo sobre una base que ya tenga estas tablas.
+- En las variables de producción de Vercel agrega `SESSION_SECRET` (aleatorio, 32 o más caracteres), `ADMIN_BOOTSTRAP_EMAIL` y `ADMIN_BOOTSTRAP_PASSWORD` (12 o más caracteres). `QR_SIGNING_SECRET` y `MFA_ENCRYPTION_SECRET` son opcionales; si faltan, se derivan de `SESSION_SECRET`. Manténlos privados y no los incluyas en el repositorio.
+- En el primer inicio en frío, la función carga los planes iniciales y crea el administrador indicado por las variables bootstrap, si la tabla de administradores está vacía. Inicia sesión, cambia la contraseña y luego elimina `ADMIN_BOOTSTRAP_PASSWORD` de Vercel.
+- Web y API quedan bajo el mismo dominio; no hace falta configurar CORS ni una URL de API externa.
