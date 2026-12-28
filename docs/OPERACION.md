@@ -36,7 +36,7 @@ Webhook de pagos: POST /api/integrations/payments/webhook con cabeceras x-timest
 El esquema está en `lib/db/src/schema/` y las migraciones SQL en `lib/db/drizzle/`. En desarrollo: `pnpm --filter @workspace/db run push`. En producción, Publicar aplica los cambios de esquema.
 
 ## Desplegar la web y el API juntos en Vercel
-- En Vercel, deja **Root Directory** en la raíz del repositorio. `vercel.json` compila la web, publica `artifacts/gym-web/dist/public` y `api/[...route].ts` atiende `/api/*` como una función Node.
+- En Vercel, deja **Root Directory** en la raíz del repositorio. `vercel.json` compila la web, publica `artifacts/gym-web/dist/public` y `vercel.json` envía todo `/api/*` a la función `api/index.js`.
 - El proyecto usa Argon2id de Node.js; conserva Node.js **24.x** (definido en el `package.json` raíz).
 - La base actual `DATABASE_URL` es una base de desarrollo administrada por Replit. **No la copies a Vercel ni uses la base de desarrollo para producción.** Crea una base PostgreSQL de producción accesible desde Vercel (por ejemplo, Neon mediante el Marketplace de Vercel) y agrega su URL de conexión como `DATABASE_URL` en las variables de producción de Vercel.
 - Ejecuta una sola vez el SQL de `lib/db/drizzle/0000_fearless_thunderbolt_ross.sql` en el editor SQL de esa base vacía. No ejecutes ese archivo de nuevo sobre una base que ya tenga estas tablas.
