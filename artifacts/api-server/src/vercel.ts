@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import app from "./app";
-import { logger } from "./lib/logger";
-import { seed } from "./lib/seed";
+import app from "./app.js";
+import { logger } from "./lib/logger.js";
+import { seed } from "./lib/seed.js";
 
 let initialization: Promise<void> | undefined;
 
@@ -10,9 +10,9 @@ let initialization: Promise<void> | undefined;
  * Seed only initial catalog/admin data; schema migrations run separately.
  */
 export default function handler(req: Request, res: Response): void {
-  initialization ??= seed();
+  const ready = (initialization ??= seed());
 
-  void initialization
+  void ready
     .then(() => app(req, res))
     .catch((err: unknown) => {
       const error = err as { name?: string; code?: string; cause?: { code?: string } };
